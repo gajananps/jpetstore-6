@@ -14,8 +14,15 @@
 #    limitations under the License.
 #
 
-FROM openjdk:25
-COPY . /usr/src/myapp
-WORKDIR /usr/src/myapp
-RUN ./mvnw clean package
-CMD ./mvnw cargo:run -P tomcat90
+#FROM openjdk:25
+#COPY . /usr/src/myapp
+#WORKDIR /usr/src/myapp
+#RUN ./mvnw clean package
+#CMD ./mvnw cargo:run -P tomcat90
+
+#For Docker Deployment
+FROM tomcat:9.0-jdk17
+RUN rm -rf /usr/local/tomcat/webapps/*
+COPY target/jpetstore.war /usr/local/tomcat/webapps/ROOT.war
+EXPOSE 8080
+CMD ["catalina.sh", "run"]
